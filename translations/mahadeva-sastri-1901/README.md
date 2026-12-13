@@ -50,4 +50,4 @@ proofreading starts):
 
 - 696 of 700 verses found, in 673 blocks (644 of them read from both scans).
 - 4 verses are `TODO`: 6.41, 9.8, 10.41, 17.6.
-- 255 blocks have marks to resolve; the unmarked blocks cover 432 verses.
+- 250 blocks have marks to resolve; the unmarked blocks cover 432 verses.
