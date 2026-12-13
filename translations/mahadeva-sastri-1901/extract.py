@@ -16,7 +16,7 @@ proofread file into JSON.
 import re, sys, html, difflib, collections
 
 IDS = ('bhagavadgitawith00maharich', 'bhagavadgitwith00agoog')
-NV = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 35, 27, 20, 24, 28, 78]
+NV = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
 ORD = 'FIRST SECOND THIRD FOURTH FIFTH SIXTH SEVENTH EIGHTH NINTH TENTH ELEVENTH TWELFTH THIRTEENTH FOURTEENTH FIFTEENTH SIXTEENTH SEVENTEENTH EIGHTEENTH'.split()
 LINE = re.compile(r'<span class=.ocr_line[^>]*title="bbox (\d+) (\d+) (\d+) (\d+);[^"]*?x_size ([\d.]+)')
 WORD = re.compile(r'<span class=.ocrx_word[^>]*>(.*?)</span>', re.S)

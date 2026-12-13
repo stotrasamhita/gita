@@ -3039,10 +3039,6 @@ As the one sun illumines all this world, so does the embodied One, O Bh&rata, il
 
 They who by the eye of wisdom perceive the distinction between Kshetra and Kshetrajna, and the dissolution of the Cause of beings, — they go to the Supreme.
 
-## 13.35
-
-TODO
-
 
 # Chapter 14
 
