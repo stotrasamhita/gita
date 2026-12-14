@@ -20,6 +20,10 @@ Two scans of the same edition are on archive.org:
   turns, and stops at the commentary, which is printed wider than the verse.
   Where the two scans' OCR disagree it keeps both, unless only one of them
   is a word found elsewhere in the book.
+- `to-check.md`: the blocks that, even after the site's clean-up (garbled names put right, the
+  English modernised: `scripts/gita_meaning.py` in stotrasamhita.github.io), still show OCR errors
+  or look cut short, with a scan link for each. A good place to start proofreading. That script
+  writes it; rerun it after fixing blocks here.
 - `build_json.py`: turns the proofread file into `mahadeva-sastri-1901.json`,
   keyed by verse (`"2.47"`), for the site. Unfinished blocks are skipped and
   listed.
