@@ -24,6 +24,9 @@ Two scans of the same edition are on archive.org:
   English modernised: `scripts/gita_meaning.py` in stotrasamhita.github.io), still show OCR errors
   or look cut short, with a scan link for each. A good place to start proofreading. That script
   writes it; rerun it after fixing blocks here.
+- `iast.tsv`: the IAST spelling of each Sanskrit name and word in the translation (Krishna:
+  Kṛṣṇa, Pandavas: Pāṇḍavas), which the site shows in place of the book's plain spelling. The
+  draft keeps the book's spelling; correct or add a spelling here, and rerun the same script.
 - `build_json.py`: turns the proofread file into `mahadeva-sastri-1901.json`,
   keyed by verse (`"2.47"`), for the site. Unfinished blocks are skipped and
   listed.
