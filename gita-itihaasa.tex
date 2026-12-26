@@ -1,0 +1,28 @@
+% !TeX program = XeLaTeX
+% Ornate Kindle Scribe edition. Design: ../itihaasa-styles/itihaasa.sty  Build: bash ../itihaasa-styles/build.sh
+\documentclass[oneside,12pt]{book}
+\usepackage{../itihaasa-styles/itihaasa}
+
+\RunOnfalse \ListSectionstrue    % each chapter on a new page; contents by name
+\begin{document}\bodysize
+\opener{॥ श्रीः ॥}{श्रीमद्भगवद्गीता}{}
+\storycontents
+\renewcommand{\Book}{श्रीमद्भगवद्गीता}
+\makeatletter
+\begingroup    % nyasa.tex prints its own two title lines and contents entries; the heading here replaces them
+  \mastersect{न्यासः}
+  \let\itxcenterline\centerline \def\centerline#1{\def\centerline##1{\let\centerline\itxcenterline}}
+  \renewcommand{\addcontentsline}[3]{}
+  \inputbook{nyasa}
+\endgroup
+\makeatother
+\begingroup\let\sect\dashsect \let\chapt\sect
+\inputbook{gita}
+\endgroup
+\begingroup\mastersect{माहात्म्यम्}\renewcommand{\dnsub}[1]{}
+\inputbook{mahatmyam}
+\endgroup
+\begingroup\let\chapt\sect
+\inputbook{mahatmyam-varaha-puranam}
+\endgroup
+\end{document}
