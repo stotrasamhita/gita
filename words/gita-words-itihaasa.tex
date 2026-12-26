@@ -1,0 +1,173 @@
+% !TeX program = XeLaTeX
+% Ornate Kindle Scribe edition: mulam and padaccheda, each verse number opening the matching page of the other half, and the two indexes.
+% Design: ../../itihaasa-styles/itihaasa.sty   Build: bash ../../itihaasa-styles/build.sh gitawords   (runs generate_index.py first)
+\documentclass[oneside,12pt]{book}
+\def\ItihaasaShloka{hypershloka}    % this book's own verse macros
+\usepackage{../../itihaasa-styles/itihaasa}
+\usepackage{multicol}
+
+% ---------- verse numbers: hypershloka.sty's own \nextShloka, which opens the matching full PAGE of the other half (deliberate: keeps the page view).
+% Only its page offset is set here, from the first page of each half; numbers outside the two halves are plain.
+\newcounter{adhyaya}\newif\ifLinked
+\let\linkedShloka\nextShloka
+\renewcommand{\nextShloka}{\ifLinked{\color{accent}\linkedShloka}\else\stepcounter{shlokacount}\devanumber{\value{shlokacount}}\fi}
+\renewcommand{\thechapter}{\arabic{adhyaya}}
+\newcommand{\theHshlokacount}{\ifpadaccheda split\else moola\fi.\arabic{adhyaya}.\arabic{shlokacount}}
+\AtBeginDocument{\edef\PageOffset{\the\numexpr\getpagerefnumber{half:split}-\getpagerefnumber{half:moola}\relax}\typeout{PAGEOFFSET \PageOffset}}
+\newcommand{\adhyayasect}[1]{\stepcounter{adhyaya}\dashsect{#1}\ifnum\value{adhyaya}=1 \label{half:\ifpadaccheda split\else moola\fi}\nopagebreak[4]\fi}
+\newcommand{\linkedbook}[1]{\begingroup\setcounter{adhyaya}{0}\Linkedtrue\let\sect\adhyayasect\let\chapt\sect\inputbook{#1}\endgroup}
+
+% ---------- indexes (index_moola.tex and index_word.tex, from generate_index.py)
+\newfontfamily\idxfont[Script=Devanagari,Mapping=devanagarinumerals,Scale=1]{Sanskrit 2003}
+\newcommand{\idxref}[2]{\hyperref[#1]{\color{accent}\mbox{#2}}}
+\newcounter{letter}\newcommand{\IndexId}{}
+\makeatletter
+\newcommand{\itxletter}[3]{\ifcsdef{itx@L@#1@#2}{}{\global\csdef{itx@L@#1@#2}{}\csgappto{itx@L@#1}{\lettertile{#1}{#2}{#3}}}}
+\newcommand{\lettertile}[3]{\hyperlink{ix:#1:#2}{\begin{tikzpicture}[baseline=0]\node[fill=accent,text=cream,minimum width=15.6mm,minimum height=12.6mm,inner sep=0pt,rounded corners=2pt,font=\fs{19}{20}]{\vphantom{र्क}#3};\end{tikzpicture}}\hskip2.2mm\penalty0 }
+\newcommand{\indexletter}[1]{\stepcounter{letter}\immediate\write\@auxout{\string\itxletter{\IndexId}{\arabic{letter}}{#1}}%
+  \par\Needspace{5\baselineskip}\vspace{12pt}\hypertarget{ix:\IndexId:\arabic{letter}}{}\pdfbookmark[2]{#1}{ix:\IndexId:\arabic{letter}}%
+  {\centering\color{accent}\raisebox{.3ex}{\usebox{\kL}}\enspace\lowerby{3bp}{\fs{24}{30}#1}\enspace\raisebox{.3ex}{\usebox{\kR}}\par}\nopagebreak\vspace{4pt}}
+\newcommand{\indexbook}[3]{\begingroup\ListSectionsfalse\gdef\Part{}\mastersect{#2}\gdef\IndexId{#1}\setcounter{letter}{0}%
+  \vspace{2pt}{\centering\lineskip2.7mm\csuse{itx@L@#1}\unskip\par}\vspace{6pt}%
+  \renewcommand{\addcontentsline}[3]{}\raggedright\idxfont\fontsize{15}{20.5}\selectfont\columnsep8mm\input{#3}\endgroup}
+\makeatother
+\newenvironment{indexlist}{\list{}{\leftmargin1em\itemindent-1em\labelwidth0pt\labelsep0pt\topsep0pt\itemsep0pt\parsep1pt\rightmargin0pt}%
+  \rightskip0pt\parfillskip0pt\relax
+  \renewcommand{\dotfill}{\unskip\nobreak\hfil\penalty100\hskip.3em\hbox{}\nobreak{\color{gold}\leaders\hbox to .5em{\hss.\hss}\hskip0pt plus 1fill}\kern3pt\relax}}{\endlist}
+\renewenvironment{description}{\list{}{\leftmargin1em\itemindent-1em\labelwidth0pt\labelsep.45em\topsep0pt\itemsep0pt\parsep1pt\rightmargin0pt
+  \renewcommand{\makelabel}[1]{\hspace{\labelsep}##1}}}{\endlist}
+
+% ---------- verses said before and after each adhyaya of the Padmapurana mahatmyam (as in gitabook-annotated.tex)
+\newcommand{\ganapatyadiDhyanam}{
+
+\dnsub{श्री-महागणपति-प्रार्थना}
+
+\twolineshloka*
+{शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम्}
+{प्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये}
+
+\twolineshloka*
+{वागीशाद्याः सुमनसः सर्वार्थानामुपक्रमे}
+{यं नत्वा कृतकृत्याः स्युस्तं नमामि गजाननम्}
+
+\dnsub{श्री-गुरु-प्रार्थना}
+
+\twolineshloka*
+{गुरुर्ब्रह्मा गुरुर्विष्णुर्गुरुर्देवो महेश्वरः}
+{गुरुः साक्षात् परं ब्रह्म तस्मै श्री-गुरवे नमः}
+
+\twolineshloka*
+{सदाशिवसमारम्भां शङ्कराचार्यमध्यमाम्}
+{अस्मदाचार्यपर्यन्तां वन्दे गुरुपरम्पराम्}
+
+\dnsub{श्री-सरस्वती-प्रार्थना}
+\fourlineindentedshloka*
+{दोर्भिर्युक्ता चतुर्भिः स्फटिकमणिनिभैरक्षमालां दधाना}
+{हस्तेनैकेन पद्मं सितमपि च शुकं पुस्तकं चापरेण}
+{भासा कुन्देन्दुशङ्खस्फटिकमणिनिभा भासमानाऽसमाना}
+{सा मे वाग्देवतेयं निवसतु वदने सर्वदा सुप्रसन्ना}
+
+\dnsub{श्री-व्यास-नमस्क्रिया}
+\resetShloka
+
+\twolineshloka
+{व्यासं वसिष्ठनप्तारं शक्तेः पौत्रमकल्मषम्}
+{पराशरात्मजं वन्दे शुकतातं तपोनिधिम्}
+
+\fourlineindentedshloka
+{अभ्रश्यामः पिङ्गजटाबद्धकलापः}
+{प्रांशुर्दण्डी कृष्णमृगत्वक्परिधानः}
+{साक्षाल्लोकान् पावयमानः कविमुख्यः}
+{पाराशर्यः पर्वसु रूपं विवृणोतु}
+
+\twolineshloka
+{जयति पराशरसूनुः सत्यवतीहृदयनन्दनो व्यासः}
+{यस्याऽऽस्यकमलगलितं वाङ्मयममृतं जगत् पिबति}
+
+\resetShloka
+}
+
+\newcommand{\genMangalaShloka}{
+\dnsub{मङ्गलश्लोकाः}
+\fourlineindentedshloka*
+{स्वस्ति प्रजाभ्यः परिपालयन्तां}
+{न्याय्येन मार्गेण महीं महीशाः}
+{गोब्राह्मणेभ्यः शुभमस्तु नित्यं}
+{लोकाः समस्ताः सुखिनो भवन्तु}
+
+\twolineshloka*
+{काले वर्षतु पर्जन्यः पृथिवी सस्यशालिनी}
+{देशोऽयं क्षोभरहितो ब्राह्मणाः सन्तु निर्भयाः}
+
+\twolineshloka*
+{अपुत्राः पुत्रिणः सन्तु पुत्रिणः सन्तु पौत्रिणः}
+{अधनाः सधनाः सन्तु जीवन्तु शरदां शतम्}
+
+\twolineshloka*
+{यदक्षरपदभ्रष्टं मात्राहीनं तु यद् भवेत्}
+{तत् सर्वं क्षम्यतां देव नारायण नमोऽस्तुते}
+
+\twolineshloka*
+{विसर्गबिन्दुमात्राश्च पदपादाक्षराणि च}
+{न्यूनानि चातिरिक्तानि क्षमस्व पुरुषोत्तम}
+
+\twolineshloka*
+{यज्ञेशाच्युत गोविन्द माधवानन्त केशव}
+{कृष्ण विष्णो हृषीकेश वासुदेव नमोऽस्तुते}
+
+\fourlineindentedshloka*
+{कायेन वाचा मनसेन्द्रियैर्वा}
+{बुद्‌ध्याऽऽत्मना वा प्रकृतेः स्वभावात्}
+{करोमि यद्यत् सकलं परस्मै}
+{नारायणायेति समर्पयामि}}
+
+\newcommand{\padmaPuranam}{
+\dnsub{मङ्गलश्लोकः}
+\fourlineindentedshloka*
+{स्वच्छं चन्द्रावदातं करिकर-मकर-क्षोभ-सञ्जात-फेनं}
+{ब्रह्मोद्भूतिप्रसक्तैर्व्रतनियमपरैः सेवितं विप्रमुख्यैः}
+{ओङ्कारालङ्कृतेन त्रिभुवनगुरुणा ब्रह्मणा दृष्टिभूतं}
+{सम्भोगा भोग रम्यं जलमशुभहरं पौष्करो नः पुनातु }
+}
+
+\begin{document}\bodysize
+\RunOnfalse \ListSectionstrue
+\opener{॥ श्रीः ॥}{श्रीमद्भगवद्गीता}{मूलम् · पदच्छेदः}
+\storycontents
+
+\storypart{श्रीमद्भगवद्गीता}{मूलम्}
+\renewcommand{\Book}{श्रीमद्भगवद्गीता}\gdef\Part{मूलम्}
+\padacchedafalse
+\makeatletter
+\begingroup    % nyasa.tex prints its own two title lines and contents entries; the heading here replaces them
+  \mastersect{न्यासः}
+  \let\itxcenterline\centerline \def\centerline#1{\def\centerline##1{\let\centerline\itxcenterline}}
+  \renewcommand{\addcontentsline}[3]{}
+  \inputbook{../nyasa}
+\endgroup
+\makeatother
+\linkedbook{../gita}
+
+\storypart{श्रीमद्भगवद्गीता}{पदच्छेदः}
+\renewcommand{\Book}{श्रीमद्भगवद्गीता}\gdef\Part{पदच्छेदः}
+\padacchedatrue
+\linkedbook{gita-words}
+
+\storypart{श्रीमद्भगवद्गीता}{माहात्म्यम्}
+\renewcommand{\Book}{श्रीमद्भगवद्गीता}
+\begingroup\mastersect{माहात्म्यम्}\renewcommand{\dnsub}[1]{}
+\inputbook{../mahatmyam}
+\endgroup
+\begingroup\let\chapt\sect
+\inputbook{../mahatmyam-varaha-puranam}
+\endgroup
+\begingroup    % the opening verses stand before each \sect in the file; print them under its heading
+  \let\openA\ganapatyadiDhyanam \let\openB\padmaPuranam \let\padmasect\sect
+  \renewcommand{\ganapatyadiDhyanam}{}\renewcommand{\padmaPuranam}{}\renewcommand{\closesub}{}
+  \renewcommand{\sect}[1]{\padmasect{#1}\openA\openB}
+\inputbook{../mahatmyam-padma-puranam}
+\endgroup
+
+\indexbook{m}{श्लोकानुक्रमणिका}{index_moola}
+\indexbook{w}{पदानुक्रमणिका}{index_word}
+\end{document}
