@@ -131,7 +131,7 @@
 }
 
 \begin{document}\bodysize
-\RunOnfalse \ListSectionstrue
+\RunOntrue \ListSectionstrue    % chapters run on; both halves break pages alike, so the page links still match
 \opener{॥ श्रीः ॥}{श्रीमद्भगवद्गीता}{मूलम् · पदच्छेदः}
 \storycontents
 
@@ -146,6 +146,7 @@
   \inputbook{../nyasa}
 \endgroup
 \makeatother
+\closeprev\clearpage   % chapter 1 opens a page in both halves: the page links depend on it
 \linkedbook{../gita}
 
 \storypart{श्रीमद्भगवद्गीता}{पदच्छेदः}
@@ -168,6 +169,7 @@
 \inputbook{../mahatmyam-padma-puranam}
 \endgroup
 
+\RunOnfalse
 \indexbook{m}{श्लोकानुक्रमणिका}{index_moola}
 \indexbook{w}{पदानुक्रमणिका}{index_word}
 \end{document}
